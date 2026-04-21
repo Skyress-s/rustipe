@@ -1,0 +1,18 @@
+name = "Paprika Chicken Stew"
+servings = 4
+instructions = "Brown chicken pieces in a pot. Add chopped onions and paprika, cook for 5 minutes. Add a splash of water, cover, and simmer for 30 minutes until tender."
+
+[[ingredients]]
+name = "Chicken"
+amount = 1
+unit = "pcs"
+
+[[ingredients]]
+name = "Paprika"
+amount = 2
+unit = "pcs"
+
+[[ingredients]]
+name = "Onion"
+amount = 2
+unit = "pcs"

@@ -1,0 +1,28 @@
+name = "Tasty One Pot"
+servings = 4
+instructions = "Brown chicken, add onions and paprika, add rice and stock, simmer for 20 minutes."
+
+[[ingredients]]
+name = "Chicken"
+amount = 500
+unit = "g"
+
+[[ingredients]]
+name = "Rice"
+amount = 200
+unit = "g"
+
+[[ingredients]]
+name = "Onion"
+amount = 2
+unit = "pcs"
+
+[[ingredients]]
+name = "Chicken Stock"
+amount = 500
+unit = "ml"
+
+[[ingredients]]
+name = "Paprika"
+amount = 2
+unit = "pcs"

@@ -1,0 +1,7 @@
+name = "Chicken"
+preferred_unit = "g"
+
+[[conversions]]
+from_unit = "pcs"
+to_unit = "g"
+factor = 250.0

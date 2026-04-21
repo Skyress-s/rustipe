@@ -1,0 +1,7 @@
+name = "Onion"
+preferred_unit = "pcs"
+
+[[conversions]]
+from_unit = "g"
+to_unit = "pcs"
+factor = 0.125

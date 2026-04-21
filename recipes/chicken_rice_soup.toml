@@ -1,0 +1,23 @@
+name = "Chicken Rice Soup"
+servings = 4
+instructions = "Sauté onions until soft. Add chicken and cook until browned. Add rice and chicken stock. Bring to a boil, then simmer for 25 minutes until rice is tender."
+
+[[ingredients]]
+name = "Chicken"
+amount = 400
+unit = "g"
+
+[[ingredients]]
+name = "Rice"
+amount = 150
+unit = "g"
+
+[[ingredients]]
+name = "Onion"
+amount = 1
+unit = "pcs"
+
+[[ingredients]]
+name = "Chicken Stock"
+amount = 1000
+unit = "ml"

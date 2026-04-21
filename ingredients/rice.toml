@@ -1,0 +1,7 @@
+name = "Rice"
+preferred_unit = "g"
+
+[[conversions]]
+from_unit = "cups"
+to_unit = "g"
+factor = 200.0
