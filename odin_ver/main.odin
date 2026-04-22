@@ -1,20 +1,31 @@
 package main
 
+import back "back"
 import "core:fmt"
-import "core:time"
+import t "termcl"
+import tb "termcl/term"
 
 main :: proc() {
-	term_state, ok := enter_raw_mode()
-	if !ok {
-		fmt.eprintln("Failed to enter raw mode")
-		return
-	}
-	defer leave_raw_mode(&term_state)
 
-	enable_alt_screen()
-	defer disable_alt_screen()
-	hide_cursor()
-	defer show_cursor()
+	when ODIN_DEBUG == true {
+		// Tracking Allocator
+		track: back.Tracking_Allocator
+		back.tracking_allocator_init(&track, context.allocator)
+		defer back.tracking_allocator_destroy(&track)
+
+		context.allocator = back.tracking_allocator(&track)
+		defer back.tracking_allocator_print_results(&track)
+
+		// Assertion backtrace
+		context.assertion_failure_proc = back.assertion_failure_proc
+
+		// Segfault backtrace
+		back.register_segfault_handler()
+	}
+
+	screen := t.init_screen(tb.VTABLE)
+	defer t.destroy_screen(&screen)
+	t.set_term_mode(&screen, .Raw)
 
 	app, app_ok := app_new()
 	if !app_ok {
@@ -23,29 +34,14 @@ main :: proc() {
 	}
 	defer app_destroy(&app)
 
-	tick_rate := time.Millisecond * 250
-	last_tick := time.now()
-
 	for !app.should_quit {
-		draw_app(&app)
+		t.clear(&screen, .Everything)
+		draw_app(&screen, &app)
+		t.blit(&screen)
 
-		elapsed := time.since(last_tick)
-		remaining := tick_rate - elapsed
-		if remaining < 0 {
-			remaining = 0
-		}
-		timeout_ms := int(time.duration_milliseconds(remaining))
-		if timeout_ms < 0 {
-			timeout_ms = 0
-		}
-
-		event, has_event := poll_key(timeout_ms)
-		if has_event {
-			app_on_key(&app, event)
-		}
-
-		if time.since(last_tick) >= tick_rate {
-			last_tick = time.now()
+		input := t.read_blocking(&screen)
+		if kb, ok := input.(t.Keyboard_Input); ok {
+			app_on_key(&app, kb)
 		}
 	}
 }
